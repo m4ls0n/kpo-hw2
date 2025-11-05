@@ -1,0 +1,29 @@
+[
+  {
+    "Id": "821746ff-ec76-4817-afb0-d359ad7a5c60",
+    "BankAccountId": "047d65d7-fb66-4569-b730-ca2de681c857",
+    "CategoryId": "e76a0193-f397-44df-ae03-4c7380311934",
+    "Type": 1,
+    "Amount": 542,
+    "Date": "2025-05-05",
+    "Description": "nlfb"
+  },
+  {
+    "Id": "43aa93c0-e91e-4048-9f7f-5c99e6e1b7d1",
+    "BankAccountId": "386ba393-aaa4-4885-a7f5-ebe250339507",
+    "CategoryId": "539b25b8-286f-4a3a-b1c9-5caa73ab8a25",
+    "Type": 2,
+    "Amount": 349.99,
+    "Date": "2025-10-28",
+    "Description": "\u041F\u0440\u043E\u0434\u0443\u043A\u0442\u044B"
+  },
+  {
+    "Id": "03743ab6-ba10-4a30-a1df-9047d78b3dc7",
+    "BankAccountId": "386ba393-aaa4-4885-a7f5-ebe250339507",
+    "CategoryId": "e0bfd2e1-e019-4687-8d4b-94853dce34c3",
+    "Type": 1,
+    "Amount": 50000.0,
+    "Date": "2025-11-01",
+    "Description": "\u0417\u0430\u0440\u043F\u043B\u0430\u0442\u0430"
+  }
+]

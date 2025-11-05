@@ -1,0 +1,37 @@
+{
+  "accounts": [
+    {
+      "Id": "047d65d7-fb66-4569-b730-ca2de681c857",
+      "Name": "nkgdls",
+      "Balance": 542
+    },
+    {
+      "Id": "1d6fdb85-6833-4367-b938-b1e137835fb7",
+      "Name": "f",
+      "Balance": 0
+    }
+  ],
+  "categories": [
+    {
+      "Id": "e76a0193-f397-44df-ae03-4c7380311934",
+      "Name": "vnld",
+      "Type": 1
+    },
+    {
+      "Id": "c9df5ad4-3f12-4e64-a2be-0b7c239e93e1",
+      "Name": "vvfd",
+      "Type": 1
+    }
+  ],
+  "operations": [
+    {
+      "Id": "821746ff-ec76-4817-afb0-d359ad7a5c60",
+      "BankAccountId": "047d65d7-fb66-4569-b730-ca2de681c857",
+      "CategoryId": "e76a0193-f397-44df-ae03-4c7380311934",
+      "Type": 1,
+      "Amount": 542,
+      "Date": "2025-05-05",
+      "Description": "nlfb"
+    }
+  ]
+}

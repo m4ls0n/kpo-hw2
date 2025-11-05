@@ -1,0 +1,363 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>FinancePatternsApp</name>
+    </assembly>
+    <members>
+        <member name="T:FinancePatternsApp.Domain.Commands.AddOperationCommand">
+            <summary>команда добавления операции</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Commands.AddOperationCommand.#ctor(FinancePatternsApp.Domain.Services.FinanceFacade,System.Guid,System.Guid,FinancePatternsApp.Domain.Enums.FlowType,System.Decimal,System.DateOnly,System.String)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Commands.CreateAccountCommand">
+            <summary>команда создания счёта</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Commands.CreateAccountCommand.#ctor(FinancePatternsApp.Domain.Services.FinanceFacade,System.String)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Commands.CreateCategoryCommand">
+            <summary>команда создания категории</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Commands.CreateCategoryCommand.#ctor(FinancePatternsApp.Domain.Services.FinanceFacade,System.String,FinancePatternsApp.Domain.Enums.FlowType)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Commands.ICommand`1">
+            <summary>команда прикладного сценария</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Commands.ICommand`1.Execute">
+            <summary>выполнить команду</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Commands.TimedCommandDecorator`1">
+            <summary>декоратор, измеряющий время выполнения команды</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Commands.TimedCommandDecorator`1.#ctor(FinancePatternsApp.Domain.Commands.ICommand{`0},System.Action{System.String,System.TimeSpan})">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Entities.BankAccount">
+            <summary>
+            банковский счёт пользователя, хранит имя и текущий баланс
+            баланс изменяется только через <see cref="M:FinancePatternsApp.Domain.Entities.BankAccount.Apply(System.Decimal)"/>.
+            </summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Entities.BankAccount.#ctor(System.Guid,System.String,System.Decimal)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Entities.BankAccount.#ctor(System.String)">
+            <summary>создать новый счёт с нулевым балансом</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Entities.BankAccount.Rename(System.String)">
+            <summary>переименовать счёт</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Entities.BankAccount.Apply(System.Decimal)">
+            <summary>применить изменение баланса (может быть отрицательное либо положительное)</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Entities.Category">
+            <summary>категория операции - имя и тип (доход/расход)</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Entities.Category.#ctor(System.Guid,System.String,FinancePatternsApp.Domain.Enums.FlowType)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Entities.Category.#ctor(System.String,FinancePatternsApp.Domain.Enums.FlowType)">
+            <summary>создать новую категорию</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Entities.Category.Rename(System.String)">
+            <summary>переименовать категорию</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Entities.Operation">
+            <summary>
+            финансовая операция на счёте в категории: сумма, дата, описание
+            сумма всегда положительная, знак определяется типом
+            </summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Entities.Operation.#ctor(System.Guid,System.Guid,System.Guid,FinancePatternsApp.Domain.Enums.FlowType,System.Decimal,System.DateOnly,System.String)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Entities.Operation.#ctor(System.Guid,System.Guid,FinancePatternsApp.Domain.Enums.FlowType,System.Decimal,System.DateOnly,System.String)">
+            <summary>создать новую операцию</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Enums.FlowType">
+            <summary>тип денежного потока: доход/расход</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Factories.DomainFactory">
+            <summary>конкретная фабрика доменных объектов</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Factories.DomainFactory.#ctor(FinancePatternsApp.Domain.Repositories.IAccountRepository,FinancePatternsApp.Domain.Repositories.ICategoryRepository)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Factories.IDomainFactory">
+            <summary>абстракция фабрики по созданию доменных объектов с валидацией инвариантов</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Factories.IDomainFactory.CreateOperation(System.Guid,System.Guid,FinancePatternsApp.Domain.Enums.FlowType,System.Decimal,System.DateOnly,System.String)">
+            <summary>создать операцию с проверками (существование счёта/категории, корректность типа и суммы)</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Factories.IDomainFactory.CreateAccount(System.String)">
+            <summary>создать счёт</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Factories.IDomainFactory.CreateCategory(System.String,FinancePatternsApp.Domain.Enums.FlowType)">
+            <summary>создать категорию</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.ImportExport.ExportVisitors.CsvExportVisitor">
+            <summary>CSV-реализация экспортера</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.ImportExport.ExportVisitors.IExportVisitor">
+            <summary>посетитель для обхода данных и генерации экспорта</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.ExportVisitors.IExportVisitor.Begin">
+            <summary>инициализация экспорта</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.ExportVisitors.IExportVisitor.Visit(FinancePatternsApp.Domain.Entities.BankAccount)">
+            <summary>экспорт счёта</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.ExportVisitors.IExportVisitor.Visit(FinancePatternsApp.Domain.Entities.Category)">
+            <summary>экспорт категории</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.ExportVisitors.IExportVisitor.Visit(FinancePatternsApp.Domain.Entities.Operation)">
+            <summary>экспорт операции</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.ExportVisitors.IExportVisitor.End">
+            <summary>получить финальный текст</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.ImportExport.ExportVisitors.JsonExportVisitor">
+            <summary>JSON-реализация экспортера</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.ImportExport.Importers.OperationCsvImporter">
+            <summary>импорт операций из CSV (одна операция в строке)</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.Importers.OperationCsvImporter.#ctor(FinancePatternsApp.Domain.Services.FinanceFacade)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.ImportExport.Importers.OperationImporterTemplate">
+            <summary>
+            шаблон импорта операций: общий алгоритм вызывает парсер и валидацию, а конкретные форматы реализуются в наследниках
+            </summary>
+        </member>
+        <member name="F:FinancePatternsApp.Domain.ImportExport.Importers.OperationImporterTemplate.Facade">
+            <summary>фасад для записи операций</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.Importers.OperationImporterTemplate.#ctor(FinancePatternsApp.Domain.Services.FinanceFacade)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.ImportExport.Importers.OperationImporterTemplate.Dto">
+            <summary>DTO для импорта операции</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.Importers.OperationImporterTemplate.Dto.#ctor(System.Guid,System.Guid,FinancePatternsApp.Domain.Enums.FlowType,System.Decimal,System.DateOnly,System.String)">
+            <summary>DTO для импорта операции</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.Importers.OperationImporterTemplate.Import(System.String)">
+            <summary>импортировать все DTO из сырой строки</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.Importers.OperationImporterTemplate.Validate(FinancePatternsApp.Domain.ImportExport.Importers.OperationImporterTemplate.Dto)">
+            <summary>базовая валидация (сумма > 0)</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.Importers.OperationImporterTemplate.Parse(System.String)">
+            <summary>спарсить DTO из конкретного формата</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.ImportExport.Importers.OperationJsonImporter">
+            <summary>импорт операций из JSON-массива DTO</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.ImportExport.Importers.OperationJsonImporter.#ctor(FinancePatternsApp.Domain.Services.FinanceFacade)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.CachedAccountRepository">
+            <summary>кеширующий адаптер для счетов</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.CachedAccountRepository.#ctor(FinancePatternsApp.Domain.Repositories.IAccountRepository)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.CachedCategoryRepository">
+            <summary>кеширующий адаптер для категорий</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.CachedCategoryRepository.#ctor(FinancePatternsApp.Domain.Repositories.ICategoryRepository)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.CachedOperationRepository">
+            <summary>кеширующий адаптер для операций</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.CachedOperationRepository.#ctor(FinancePatternsApp.Domain.Repositories.IOperationRepository)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.CachedRepositoryProxy`1">
+            <summary>
+            кеширующий прокси над произвольным репозиторием, загружает все данные при первом обращении
+            </summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.CachedRepositoryProxy`1.#ctor(FinancePatternsApp.Domain.Repositories.IRepository{`0},System.Func{`0,System.Guid})">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.IAccountRepository">
+            <summary>репозиторий счетов</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.ICategoryRepository">
+            <summary>репозиторий категорий</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.InMemoryAccountRepository">
+            <summary>In-memory версия <see cref="T:FinancePatternsApp.Domain.Repositories.IAccountRepository"/></summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.InMemoryAccountRepository.#ctor">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.InMemoryCategoryRepository">
+            <summary>In-memory версия <see cref="T:FinancePatternsApp.Domain.Repositories.ICategoryRepository"/></summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.InMemoryCategoryRepository.#ctor">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.InMemoryOperationRepository">
+            <summary>In-memory версия <see cref="T:FinancePatternsApp.Domain.Repositories.IOperationRepository"/></summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.InMemoryOperationRepository.#ctor">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.InMemoryRepository`1">
+            <summary>
+            простая потокобезопасная in-memory реализация репозитория, идентификатор извлекается из сущности через делегат
+            </summary>
+        </member>
+        <member name="F:FinancePatternsApp.Domain.Repositories.InMemoryRepository`1.Store">
+            <summary>внутреннее хранилище</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.InMemoryRepository`1.#ctor(System.Func{`0,System.Guid})">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.IOperationRepository">
+            <summary>репозиторий операций</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.IRepository`1">
+            <summary>полнофункциональный репозиторий (чтение + запись)</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.JsonAccountRepository">
+            <summary>JSON реализация <see cref="T:FinancePatternsApp.Domain.Repositories.IAccountRepository"/></summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.JsonAccountRepository.#ctor(System.String)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.JsonCategoryRepository">
+            <summary>JSON реализация <see cref="T:FinancePatternsApp.Domain.Repositories.ICategoryRepository"/></summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.JsonCategoryRepository.#ctor(System.String)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.JsonFileRepository`1">
+            <summary>
+            файловая JSON-реализация репозитория, хранит массив объектов в одном файле
+            </summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.JsonFileRepository`1.#ctor(System.String,System.Func{`0,System.Guid})">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.JsonOperationRepository">
+            <summary>JSON реализация <see cref="T:FinancePatternsApp.Domain.Repositories.IOperationRepository"/></summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.JsonOperationRepository.#ctor(System.String)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.IReadRepository`1">
+            <summary>интерфейс только для чтения из репозитория</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.IReadRepository`1.GetById(System.Guid)">
+            <summary>получить сущность по id</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.IReadRepository`1.GetAll">
+            <summary>получить все сущности</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Repositories.IWriteRepository`1">
+            <summary>интерфейс операций записи в репозиторий</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.IWriteRepository`1.Add(`0)">
+            <summary>добавить сущность</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.IWriteRepository`1.Update(`0)">
+            <summary>обновить сущность</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Repositories.IWriteRepository`1.Delete(System.Guid)">
+            <summary>удалить по id</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Services.Analytics.AnalyticsService">
+            <summary>базовая реализация аналитики по операциям</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.Analytics.AnalyticsService.#ctor(FinancePatternsApp.Domain.Repositories.IOperationRepository)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Services.Analytics.BalanceSummary">
+            <summary>краткая сводка по доходам/расходам</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.Analytics.BalanceSummary.#ctor(System.Decimal,System.Decimal,System.Decimal)">
+            <summary>краткая сводка по доходам/расходам</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Services.Analytics.IAnalyticsService">
+            <summary>интерфейс сервиса аналитики</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.Analytics.IAnalyticsService.Summary(System.Guid,System.DateOnly,System.DateOnly)">
+            <summary>сводка по счёту за период</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.Analytics.IAnalyticsService.GroupByCategory(System.Guid,System.DateOnly,System.DateOnly,FinancePatternsApp.Domain.Enums.FlowType)">
+            <summary>группировка сумм по категориям</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Domain.Services.FinanceFacade">
+            <summary>
+            фасад над доменной моделью и репозиториями, инкапсулирует сценарии и корректно обновляет баланс при изменениях операций
+            </summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.#ctor(FinancePatternsApp.Domain.Repositories.IAccountRepository,FinancePatternsApp.Domain.Repositories.ICategoryRepository,FinancePatternsApp.Domain.Repositories.IOperationRepository,FinancePatternsApp.Domain.Factories.IDomainFactory,FinancePatternsApp.Domain.Services.Analytics.IAnalyticsService)">
+            <summary>конструктор</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.CreateAccount(System.String)">
+            <summary>создать счёт</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.RenameAccount(System.Guid,System.String)">
+            <summary>переименовать счёт</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.DeleteAccount(System.Guid)">
+            <summary>удалить счёт</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.CreateCategory(System.String,FinancePatternsApp.Domain.Enums.FlowType)">
+            <summary>создать категорию</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.RenameCategory(System.Guid,System.String)">
+            <summary>переименовать категорию</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.DeleteCategory(System.Guid)">
+            <summary>удалить категорию</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.AddOperation(System.Guid,System.Guid,FinancePatternsApp.Domain.Enums.FlowType,System.Decimal,System.DateOnly,System.String)">
+            <summary>добавить операцию и обновить баланс соответствующего счёта</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.DeleteOperation(System.Guid)">
+            <summary>удалить операцию с корректировкой баланса</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.UpdateOperation(System.Guid,System.Guid,System.Guid,FinancePatternsApp.Domain.Enums.FlowType,System.Decimal,System.DateOnly,System.String)">
+            <summary>обновить операцию и откатить/применить эффект на балансе</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.Summary(System.Guid,System.DateOnly,System.DateOnly)">
+            <summary>сводка по счёту за период</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.GroupByCategory(System.Guid,System.DateOnly,System.DateOnly,FinancePatternsApp.Domain.Enums.FlowType)">
+            <summary>группировка сумм по категориям</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.GetAccount(System.Guid)">
+            <summary>получить счёт по id</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.GetCategory(System.Guid)">
+            <summary>получить категорию по id</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.AllCategories">
+            <summary>все категории</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.AllOperations">
+            <summary>все операции</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Domain.Services.FinanceFacade.AllAccounts">
+            <summary>все счета</summary>
+        </member>
+        <member name="T:FinancePatternsApp.Infrastructure.SimpleContainer">
+            <summary>DI-контейнер для регистрации фабрик и получения сервисов</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Infrastructure.SimpleContainer.Register``1(System.Func{FinancePatternsApp.Infrastructure.SimpleContainer,``0})">
+            <summary>зарегистрировать фабрику для сервиса</summary>
+        </member>
+        <member name="M:FinancePatternsApp.Infrastructure.SimpleContainer.Get``1">
+            <summary>получить ранее зарегистрированный сервис</summary>
+        </member>
+    </members>
+</doc>
